@@ -9,10 +9,18 @@
 
 <body>
     <div id="name"></div>
+    <div id="error"></div>
     <script>function getName() {
-            return "Ari";
+            try {
+                return "ari";
+            } catch (error) {
+                console.error(error);
+                document.querySelector("#error").textContent = "An error occurred.";
+            }
         }
-        document.querySelector("#name").textContent = getName();</script>
+        document.querySelector("#name").textContent = getName();
+
+    </script>
 </body>
 
 </html>
