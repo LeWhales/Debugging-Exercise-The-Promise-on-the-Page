@@ -11,14 +11,16 @@
     <div id="name"></div>
     <div id="error"></div>
     <script>function getName() {
-            try {
-                return "ari";
-            } catch (error) {
-                console.error(error);
-                document.querySelector("#error").textContent = "An error occurred.";
-            }
+            return "ari";
         }
+        const promise = new Promise((resolve, reject) => {
+            getName((error) => {
+                error ? reject(error) : resolve("ari");
+                reject(new Error("An rejected promise error occurred."));
+            });
+        });
         document.querySelector("#name").textContent = getName();
+        document.querySelector("#error").textContent = "An rejected promise error occurred.";
 
     </script>
 </body>
