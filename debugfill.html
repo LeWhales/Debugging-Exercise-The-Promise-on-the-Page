@@ -9,16 +9,27 @@
 
 <body>
     <div id="name"></div>
-    
     <script>async function getName() {
-            return "Ari";
+            throw new Error("Test error");
         }
         async function revealname() {
             const name = await getName();
             document.querySelector("#name").textContent = name;
+
         }
+        function resolved(result) {
+            document.querySelector("#name").textContent = result;
+        }
+        function rejected(result) {
+            document.querySelector("#name").textContent = "Error occurred";
+        }
+        getName().catch((error) => {
+            rejected(error);
+        });
         revealname();
+
     </script>
+    <button onclick="document.querySelector('#name').textContent = ''">clear Name</button>
 </body>
 
 </html>
