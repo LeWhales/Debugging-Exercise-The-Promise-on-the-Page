@@ -13,7 +13,11 @@
     <script>async function getName() {
             return "Ari";
         }
-        document.querySelector("#name").textContent = await getName();
+        async function revealname() {
+            const name = await getName();
+            document.querySelector("#name").textContent = name;
+        }
+        revealname();
     </script>
 </body>
 
